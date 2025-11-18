@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import CallNowButton from "./CallNowButton";
 
 const CustomPackage = () => {
   return (
@@ -35,12 +36,13 @@ const CustomPackage = () => {
                 behavior is often laughed.
               </p>
               
-              <Button 
+              {/* <Button 
                 size="lg"
                 className="bg-foreground text-background hover:bg-foreground/90 font-semibold px-8 py-3 rounded-md transition-all duration-300"
               >
                 CALL US
-              </Button>
+              </Button> */}
+                          <CallNowButton className="w-1/2 bg-foreground text-background hover:bg-foreground/90 font-semibold px-8 py-3 rounded-md transition-all duration-300" showIcon={true}/>
             </div>
             
             <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
