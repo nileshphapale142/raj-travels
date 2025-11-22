@@ -5,40 +5,16 @@ import buddhistCircuit from "@/assets/hero-slide-2.jpg"; // Using placeholder
 import pashupatinathNepal from "@/assets/hero-slide-3.jpg"; // Using placeholder
 import jainPilgrimage from "@/assets/hero-slide-1.jpg"; // Using placeholder
 import Image from "next/image";
+import { packages } from "@/data/packages";
+import Link from "next/link";
 
 const PilgrimageTours = () => {
-  const tours = [
-    {
-      title: "Kashi Yatra",
-      subtitle: "Raj Ayodhya Prayagraj Bodhgaya",
-      image: kashiYatra
-    },
-    {
-      title: "Badrinath-Kedarnath",
-      subtitle: "Chardham Yatra",
-      image: badrinathKedarnath
-    },
-    {
-      title: "Kailash Mansarovar Yatra",
-      subtitle: "Jyotirlings Tour",
-      image: kailashMansarovar
-    },
-    {
-      title: "Buddhist Circuit",
-      subtitle: "Buddhist Pilgrimage Tour",
-      image: buddhistCircuit
-    },
-    {
-      title: "Pashupatinath Nepal",
-      subtitle: "Kathmandu Nagarkot Pokhara",
-      image: pashupatinathNepal
-    },
-    {
-      title: "Jain Pilgrimage North",
-      subtitle: "Raj Ayodhya Jaigarh Luknow",
-      image: jainPilgrimage
-    }
-  ];
+  const tours = packages.filter(pkg => pkg.category === "pilgrimage").map(pkg => ({
+    id: pkg.id,
+    title: pkg.title,
+    subtitle: pkg.subtitle,
+    image: pkg.image
+  }));
 
   return (
     <section className="py-20 bg-background">
@@ -52,10 +28,16 @@ const PilgrimageTours = () => {
           </p>
         </div>
 
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {tours.map((tour, index) => (
+            <Link
+            href={`/package/${tour.id}`}
+              key={tour.id}
+
+            >
+            
             <div 
-              key={tour.title}
               className="group relative overflow-hidden rounded-xl shadow-elegant hover-scale animate-fade-in cursor-pointer"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
@@ -87,6 +69,7 @@ const PilgrimageTours = () => {
                 </div>
               </div>
             </div>
+            </Link>
           ))}
         </div>
       </div>

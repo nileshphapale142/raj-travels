@@ -10,9 +10,10 @@ const phoneNumber = "+919876543210";
 
 interface CallNowButtonProps extends ButtonProps {
   showIcon?: boolean;
+  title?: string;
 }
 
-const CallNowButton = ({ className, showIcon = false, ...props }: CallNowButtonProps) => {
+const CallNowButton = ({ className, showIcon = false, title = "CALL NOW", ...props }: CallNowButtonProps) => {
   return (
     <Link href={`tel:${phoneNumber}`} className="block ">
       <Button
@@ -23,7 +24,7 @@ const CallNowButton = ({ className, showIcon = false, ...props }: CallNowButtonP
         {...props}
       >
         {showIcon && <Phone className="w-4 h-4" />}
-        CALL NOW
+        {title}
       </Button>
     </Link>
   );

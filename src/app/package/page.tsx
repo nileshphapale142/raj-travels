@@ -8,29 +8,20 @@ import PilgrimageTours from "@/components/PilgrimageTours";
 // import WorldDestinations from "@/components/WorldDestinations";
 import CustomPackage from "@/components/CustomPackage";
 import Footer from "@/components/Footer";
-import mahakumbhImage from "@/assets/mahakumbh-2025.png";
-import prayagrajAyodhyaImage from "@/assets/prayagraj-ayodhya-varanasi.png";
-import prayagrajChitrakootImage from "@/assets/prayagraj-chitrakoot.png";
 import Image from "next/image";
+import { packages } from "@/data/packages";
+import Link from "next/link";
+
 
 const TourPackages = () => {
-    const mahakumbhPackages = [
-        {
-            title: "Kumbh Mela 2025 - Raj",
-            subtitle: "3 Nights / 4 Days",
-            image: mahakumbhImage
-        },
-        {
-            title: "Prayagraj - Ayodhya - Raj",
-            subtitle: "4 Nights / 5 Days",
-            image: prayagrajAyodhyaImage
-        },
-        {
-            title: "Prayagraj Chitrakoot Ayodhya Raj",
-            subtitle: "3 Nights / 4 Days",
-            image: prayagrajChitrakootImage
-        }
-    ];
+    const mahakumbhPackages = packages
+        .filter(pkg => pkg.category === "mahakumbh")
+        .map(pkg => ({
+            id: pkg.id,
+            title: pkg.title,
+            subtitle: pkg.subtitle,
+            image: pkg.image
+        }))
 
     return (
         <div className="min-h-screen bg-background">
@@ -100,39 +91,40 @@ const TourPackages = () => {
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {mahakumbhPackages.map((pkg, index) => (
-                            <div
-                                key={pkg.title}
-                                className="group relative overflow-hidden rounded-xl shadow-elegant hover-scale animate-fade-in cursor-pointer"
-                                style={{ animationDelay: `${index * 0.1}s` }}
-                            >
-                                <div className="aspect-[4/3] overflow-hidden">
-                                    <Image
-                                        src={pkg.image}
-                                        alt={pkg.title}
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                        width={1920}
-                                        height={800}
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-overlay opacity-60 group-hover:opacity-40 transition-opacity duration-300"></div>
-                                </div>
+                            <Link key={pkg.id} href={`/package/${pkg.id}`}>
+                                <div
+                                    className="group relative overflow-hidden rounded-xl shadow-elegant hover-scale animate-fade-in cursor-pointer"
+                                    style={{ animationDelay: `${index * 0.1}s` }}
+                                >
+                                    <div className="aspect-[4/3] overflow-hidden">
+                                        <Image
+                                            src={pkg.image}
+                                            alt={pkg.title}
+                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                            width={1920}
+                                            height={800}
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-overlay opacity-60 group-hover:opacity-40 transition-opacity duration-300"></div>
+                                    </div>
 
-                                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                                    <h3 className="text-xl font-bold mb-2 group-hover:text-primary-glow transition-colors duration-300">
-                                        {pkg.title}
-                                    </h3>
-                                    <p className="text-white/90 text-sm">
-                                        {pkg.subtitle}
-                                    </p>
-                                </div>
+                                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                                        <h3 className="text-xl font-bold mb-2 group-hover:text-primary-glow transition-colors duration-300">
+                                            {pkg.title}
+                                        </h3>
+                                        <p className="text-white/90 text-sm">
+                                            {pkg.subtitle}
+                                        </p>
+                                    </div>
 
-                                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div className="w-12 h-12 bg-primary/20 backdrop-blur-sm rounded-full flex items-center justify-center">
-                                        <svg className="w-6 h-6 text-primary-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                        </svg>
+                                    <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                        <div className="w-12 h-12 bg-primary/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                            <svg className="w-6 h-6 text-primary-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                         ))}
                     </div>
                 </div>
